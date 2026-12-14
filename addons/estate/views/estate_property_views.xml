@@ -5,8 +5,8 @@
         <field name="model">estate.property</field>
         <field name="arch" type="xml">
             <list string="Properties">
-                <field name="name" string="Title"/>
-                <field name="postcode"/>
+                <field name="name" string="Title" width="[120px,150px]"/>
+                <field name="postcode" width="[60px,90px]"/>
                 <field name="bedrooms"/>
                 <field name="living_area"/>
                 <field name="expected_price"/>
@@ -15,6 +15,50 @@
             </list>
         </field>
     </record>
+
+    
+
+    <record id="estate_property_view_search" model="ir.ui.view">
+        <field name="name">estate.property.search</field>
+        <field name="model">estate.property</field>
+
+        <field name="arch" type="xml">
+            <search >
+                <field name="name"/>
+                <field name="postcode"/>
+                <field name="expected_price"/>
+                <field name="bedrooms"/>
+                <field name="living_area"/>
+                <field name="facades"/>
+                <!-- <field name="last_seen"/> -->
+
+
+                <!-- 2. Predefined Domain Filters -->
+                <filter string="Available"
+                        name="available"
+                        domain="[('state', 'in', ('new', 'offer_received'))]"/>
+                <separator/>
+                <filter string="Has Garden"
+                        name="has_garden"
+                        domain="[('garden', '=', True)]"/>
+                <filter string="Has Garage"
+                        name="has_garage"
+                        domain="[('garage', '=', True)]"/>
+                <separator/>
+                <filter string="Large Living Area (100+ sqm)"
+                        name="large_area"
+                        domain="[('living_area', '>=', 100)]"/>
+
+                <group >
+                    <filter string="Postcode" name="group_postcode" context="{'group_by': 'postcode'}"/>
+                    <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Garden Orientation" name="group_orientation" context="{'group_by': 'garden_orientation'}"/>
+                </group>
+            </search>    
+        </field>
+    </record>
+
+    
 
     <record id="estate_property_view_form" model="ir.ui.view">
         <field name="name">estate.property.form</field>

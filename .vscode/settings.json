@@ -21,5 +21,6 @@
     "search.exclude": {
         "**/odoo/**": true
     },
-    "Odoo.selectedProfile": "Disabled"
+    "Odoo.selectedProfile": "My Config",
+    "python-envs.defaultEnvManager": "ms-python.python:system"
 }

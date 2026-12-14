@@ -5,7 +5,10 @@ class EstateProperty(models.Model):
     _name = "estate.property"
     _description = "Estate Property"
 
-    name = fields.Char("Plan Name", required=True, translate=True)
+    name = fields.Char("Name", required=True, translate=True)
+    property_type_id = fields.Many2one(
+        "estate.property.type", string="Property Type", ondelete="restrict"
+    )
     description = fields.Text("Description", translate=True)
     postcode = fields.Char("Post Code")
     date_availability = fields.Date(

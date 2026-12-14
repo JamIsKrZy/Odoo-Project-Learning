@@ -9,6 +9,9 @@
         <menuitem id="real_estate_properties_menu" name="Advertisment">
             <menuitem id="real_estate_properties_menu_action" action="estate_property_action"/>
         </menuitem>
+        <menuitem id="real_estate_property_types_menu" name="Property Types">
+            <menuitem id="real_estate_property_types_menu_action" action="estate_property_type_action"/>
+        </menuitem>
     </menuitem>
 
 </odoo>

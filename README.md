@@ -5,7 +5,8 @@
 
 
 ```
-uv run python odoo/odoo-bin -c .odoorc -d dev20 -i base --dev=reload,xml,qweb --save
+uv run python odoo/odoo-bin -c .odoorc -d dev20 -i base --dev=reload,xml,qweb  --addons-path="addons/,addons_tutorial/,odoo/addons/,odoo/odoo/addons" -u estate --save
+
 ```
 
 

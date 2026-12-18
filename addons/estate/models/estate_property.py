@@ -9,6 +9,20 @@ class EstateProperty(models.Model):
     property_type_id = fields.Many2one(
         "estate.property.type", string="Property Type", ondelete="restrict"
     )
+
+    buyer_id = fields.Many2one("res.partner", string="Buyer", copy=False)
+    salesperson_id = fields.Many2one(
+        "res.users", string="Salesperson", default=lambda self: self.env.user
+    )
+
+    tag_ids = fields.Many2many(
+        "estate.property.tag", string="Tags", help="Property Tags"
+    )
+
+    offer_ids = fields.One2many(
+        "estate.property.offer", "property_id", string="Offers", copy=False
+    )
+
     description = fields.Text("Description", translate=True)
     postcode = fields.Char("Post Code")
     date_availability = fields.Date(

@@ -11,6 +11,7 @@
         </menuitem>
         <menuitem id="real_estate_property_types_menu" name="Property Types">
             <menuitem id="real_estate_property_types_menu_action" action="estate_property_type_action"/>
+            <menuitem id="real_estate_property_tags_menu_action" action="estate_property_tag_action"/>
         </menuitem>
     </menuitem>
 

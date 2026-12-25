@@ -66,6 +66,13 @@
         
         <field name="arch" type="xml">
             <form string="Property">
+                <header>
+                    <!-- <field name="state" widget="statusbar" statusbar_visible="new,offer_received,sold,canceled"/> -->
+                    <button name="action_sold" type="object" string="Sold" class="btn-success"  />
+                    <button name="action_cancel" type="object" string="Canceled" class="btn-danger"/>
+                </header>
+
+
                 <sheet >
                     <div class="oe_title">
                         <h1><field name="name" placeholder="Property Title"/></h1>
@@ -73,11 +80,13 @@
                     </div>
                     <group>
                         <group>
+                            <field name="state"/>
                             <field name="postcode"/>
                             <field name="date_availability"/>
                         </group>
                         <group>
                             <field name="expected_price"/>
+                            <field name="best_price" string="Best Offer" />
                             <field name="selling_price"/>
                         </group>
                     </group>
@@ -95,7 +104,7 @@
                                 <field name="garden" string="Garden"/>
                                 <field name="garden_area" string="Garden Area"/>
                                 <field name="garden_orientation" string="Garden Orientation"/>
-                            
+                                <field name="total_area" string="Total Area (sqm)" />
                             </group>
                         </page>
                         <page string="Offers">

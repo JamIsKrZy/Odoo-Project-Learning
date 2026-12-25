@@ -7,10 +7,14 @@
         <field name="arch" type="xml">
             <list string="Offers">
                 <field name="price" width="w-30"/>
-                <field name="partner_id"/>
+                <field name="partner_id" width="w-20"/>
+                <field name="validity" width="w-30"/>
+                <field name="date_deadline" width="w-30"/>
+                
+                <button name="action_accept" type="object" string="Accept" class="fa-check" />
+                <button name="action_refuse" type="object" string="Refuse" class="fa-level-down" />
+               
                 <field name="status"/>
-                <!-- <field name="property_id"/> -->
-                <!-- <field name="validity"/> -->
             </list>
         </field>
     </record>
